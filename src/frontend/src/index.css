@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@300;400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 8% 0.02 260;
+    --foreground: 95% 0.01 260;
+    --card: 12% 0.03 260;
+    --card-foreground: 95% 0.01 260;
+    --popover: 12% 0.03 260;
+    --popover-foreground: 95% 0.01 260;
+    --primary: 80% 0.2 195;
+    --primary-foreground: 8% 0.02 260;
+    --secondary: 85% 0.2 90;
+    --secondary-foreground: 8% 0.02 260;
+    --muted: 18% 0.04 260;
+    --muted-foreground: 55% 0.06 260;
+    --accent: 65% 0.25 300;
+    --accent-foreground: 8% 0.02 260;
+    --destructive: 60% 0.22 25;
+    --destructive-foreground: 95% 0.01 260;
+    --border: 20% 0.04 260;
+    --input: 18% 0.04 260;
+    --ring: 80% 0.2 195;
+    --radius: 0.75rem;
+    --chart-1: 80% 0.2 195;
+    --chart-2: 85% 0.2 90;
+    --chart-3: 65% 0.25 300;
+    --chart-4: 70% 0.22 25;
+    --chart-5: 75% 0.18 145;
+    --sidebar: 10% 0.025 260;
+    --sidebar-foreground: 95% 0.01 260;
+    --sidebar-primary: 80% 0.2 195;
+    --sidebar-primary-foreground: 8% 0.02 260;
+    --sidebar-accent: 18% 0.04 260;
+    --sidebar-accent-foreground: 95% 0.01 260;
+    --sidebar-border: 20% 0.04 260;
+    --sidebar-ring: 80% 0.2 195;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  html {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  .font-mono-game {
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  /* Neon glow text effects */
+  .neon-glow-cyan {
+    text-shadow: 0 0 10px oklch(80% 0.2 195 / 0.9), 0 0 30px
+      oklch(80% 0.2 195 / 0.5), 0 0 60px oklch(80% 0.2 195 / 0.25);
+  }
+  .neon-glow-yellow {
+    text-shadow: 0 0 10px oklch(85% 0.2 90 / 0.9), 0 0 30px
+      oklch(85% 0.2 90 / 0.5), 0 0 60px oklch(85% 0.2 90 / 0.25);
+  }
+  .neon-glow-purple {
+    text-shadow: 0 0 10px oklch(65% 0.25 300 / 0.9), 0 0 30px
+      oklch(65% 0.25 300 / 0.5), 0 0 60px oklch(65% 0.25 300 / 0.25);
+  }
+
+  /* Neon glow box effects */
+  .neon-box-cyan {
+    box-shadow: 0 0 15px oklch(80% 0.2 195 / 0.6), 0 0 40px
+      oklch(80% 0.2 195 / 0.25), inset 0 0 15px oklch(80% 0.2 195 / 0.05);
+  }
+  .neon-box-yellow {
+    box-shadow: 0 0 15px oklch(85% 0.2 90 / 0.6), 0 0 40px
+      oklch(85% 0.2 90 / 0.25), inset 0 0 15px oklch(85% 0.2 90 / 0.05);
+  }
+  .neon-box-purple {
+    box-shadow: 0 0 15px oklch(65% 0.25 300 / 0.6), 0 0 40px
+      oklch(65% 0.25 300 / 0.25), inset 0 0 15px oklch(65% 0.25 300 / 0.05);
+  }
+
+  /* Neon buttons */
+  .neon-btn-cyan {
+    background: oklch(80% 0.2 195 / 0.15);
+    border: 1.5px solid oklch(80% 0.2 195 / 0.8);
+    color: oklch(80% 0.2 195);
+    box-shadow: 0 0 20px oklch(80% 0.2 195 / 0.4), inset 0 0 20px
+      oklch(80% 0.2 195 / 0.08);
+    transition: all 0.2s ease;
+  }
+  .neon-btn-cyan:hover:not(:disabled) {
+    background: oklch(80% 0.2 195 / 0.25);
+    box-shadow: 0 0 35px oklch(80% 0.2 195 / 0.7), inset 0 0 20px
+      oklch(80% 0.2 195 / 0.12);
+  }
+  .neon-btn-cyan:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .neon-btn-yellow {
+    background: oklch(85% 0.2 90 / 0.15);
+    border: 1.5px solid oklch(85% 0.2 90 / 0.8);
+    color: oklch(85% 0.2 90);
+    box-shadow: 0 0 20px oklch(85% 0.2 90 / 0.4), inset 0 0 20px
+      oklch(85% 0.2 90 / 0.08);
+    transition: all 0.2s ease;
+  }
+  .neon-btn-yellow:hover:not(:disabled) {
+    background: oklch(85% 0.2 90 / 0.25);
+    box-shadow: 0 0 35px oklch(85% 0.2 90 / 0.7), inset 0 0 20px
+      oklch(85% 0.2 90 / 0.12);
+  }
+  .neon-btn-yellow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .neon-btn-purple {
+    background: oklch(65% 0.25 300 / 0.15);
+    border: 1.5px solid oklch(65% 0.25 300 / 0.8);
+    color: oklch(65% 0.25 300);
+    box-shadow: 0 0 20px oklch(65% 0.25 300 / 0.4), inset 0 0 20px
+      oklch(65% 0.25 300 / 0.08);
+    transition: all 0.2s ease;
+  }
+  .neon-btn-purple:hover:not(:disabled) {
+    background: oklch(65% 0.25 300 / 0.25);
+    box-shadow: 0 0 35px oklch(65% 0.25 300 / 0.7);
+  }
+  .neon-btn-purple:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: oklch(12% 0.03 260 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(30% 0.05 260 / 0.5);
+  }
+
+  /* Scanline overlay for arcade feel */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0% 0 0 / 0.03) 2px,
+      oklch(0% 0 0 / 0.03) 4px
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
+
+/* Keyframe animations */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(80% 0.2 195 / 0.5), 0 0 60px
+      oklch(80% 0.2 195 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(80% 0.2 195 / 0.9), 0 0 90px
+      oklch(80% 0.2 195 / 0.45);
+  }
+}
+@keyframes pulse-glow-yellow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(85% 0.2 90 / 0.5), 0 0 60px
+      oklch(85% 0.2 90 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(85% 0.2 90 / 0.9), 0 0 90px
+      oklch(85% 0.2 90 / 0.45);
+  }
+}
+@keyframes coin-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px) scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes storm-bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes spin-wheel-tick {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-pulse-glow-yellow {
+  animation: pulse-glow-yellow 2s ease-in-out infinite;
+}
+.coin-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: coin-burst 0.8s ease-out forwards;
+}
+.float-score {
+  position: absolute;
+  animation: float-up 1.2s ease-out forwards;
+}
